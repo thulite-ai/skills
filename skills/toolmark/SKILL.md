@@ -14,6 +14,7 @@ description: >-
 ## Install & Zero-LLVM Demo
 
 ```sh
+cargo binstall toolmark   # or download a verified SHA256SUMS tarball from Releases
 cargo install toolmark
 toolmark demo --explain-wipe --html demo.html --evidence demo.evidence.json
 ```

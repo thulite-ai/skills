@@ -14,6 +14,7 @@ description: >-
 ## Install
 
 ```sh
+cargo binstall subreap   # or download a verified SHA256SUMS tarball from Releases
 cargo install subreap
 ```
 
