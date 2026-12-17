@@ -3,7 +3,7 @@ name: redeye
 description: >-
   Use this skill when setting up, operating, or auditing Redeye (v0.2.1),
   Thulite's local zero-dependency Rust firewall for MCP servers, coding-agent
-  hooks (Claude Code, Codex CLI, Cursor), and CLI pipes.
+  hooks (Claude Code, Codex CLI, Grok Build), and CLI pipes.
 ---
 
 # Redeye — Local Zero-Trust MCP & Agent Firewall
@@ -77,5 +77,5 @@ redeye audit verify --expected-tip-file /path/to/expected.tip /tmp/redeye-github
 
 - `--no-model` runs `DecodeV5` + policy only and never claims `CLEAN`.
 - `--mode enforce` is fail-closed and denies tools without a contract in your policy; inspect contracts with `redeye policy explain`.
-- Claude Code and Cursor post-tool hooks cannot replace tool output in place; wrap untrusted MCP servers with `redeye mcp-proxy --mode enforce` for pre-model withholding.
+- Claude Code and Grok Build post-tool hooks cannot replace tool output in place; wrap untrusted MCP servers with `redeye mcp-proxy --mode enforce` for pre-model withholding.
 - Audit logs require `--audit PATH` (created/tightened to `0600`) and store zero raw tool text by default (`redeye-audit-v2` / `--audit-schema v3`).

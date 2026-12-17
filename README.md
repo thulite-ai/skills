@@ -21,7 +21,7 @@ codex plugin marketplace add https://github.com/thulite-ai/skills
 codex plugin add thulite-skills@thulite-skills
 ```
 
-### Cursor
+### Grok Build
 ```sh
 /add-plugin thulite-ai/skills
 ```
@@ -35,7 +35,7 @@ npx skills add thulite-ai/skills
 
 | Skill | Tool / Scope | What It Teaches Your Agent |
 |---|---|---|
-| [`redeye`](skills/redeye/SKILL.md) | `redeye` `v0.2.1` | Local MCP proxy, Claude Code/Codex/Cursor hooks, `xray --causal`, kit verification, BLAKE3 audit verification |
+| [`redeye`](skills/redeye/SKILL.md) | `redeye` `v0.3.0` | Local MCP proxy, Claude Code/Codex/Grok Build hooks, `xray --causal`, kit verification, BLAKE3 audit verification |
 | [`slipstone`](skills/slipstone/SKILL.md) | `slipstone` `v0.9.0` | Zero-dep Rust CUDA & Metal 4 inference (`doctor`, `repack`, `serve`, `run`, `bench`, `check`) |
 | [`scopedrift`](skills/scopedrift/SKILL.md) | `scopedrift` `v0.2.0` | MCP 2026-07-28 & A2A Agent Card diff, isolated widening witnesses, stdio/HTTP `probe`, `check-attenuation`, `audit-fleet`, SSH lockfiles |
 | [`toolmark`](skills/toolmark/SKILL.md) | `toolmark` `v0.3.1` | Pre-LTO `asm` & post-LTO `linked` constant-time audits (x86-64/AArch64/RV64), `fixed_addresses`, symbol & call closure, wipe maps |
@@ -52,7 +52,7 @@ npx skills add thulite-ai/skills
 │   ├── marketplace.json               # Claude Code marketplace catalog
 │   └── plugin.json                    # Claude Code plugin manifest
 ├── .codex-plugin/plugin.json          # Codex plugin manifest
-├── .cursor-plugin/plugin.json         # Cursor plugin manifest
+├── .cursor-plugin/plugin.json         # Grok Build plugin manifest
 ├── skills/<name>/SKILL.md             # Progressive-disclosure Agent Skills
 └── scripts/
     ├── validate.py                    # Strict JSON, frontmatter, link & parity validator
