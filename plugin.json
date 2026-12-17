@@ -1,0 +1,24 @@
+{
+  "name": "thulite-skills",
+  "version": "0.1.0",
+  "description": "Portable Agent Skills for Thulite Technologies zero-dependency Rust security, verification, deterministic CI, and local AI tools.",
+  "author": {
+    "name": "Thulite Technologies",
+    "url": "https://thulite.ca"
+  },
+  "homepage": "https://thulite.ca",
+  "repository": "https://github.com/thulite-ai/skills",
+  "license": "MIT OR Apache-2.0",
+  "keywords": [
+    "thulite",
+    "rust",
+    "security",
+    "mcp",
+    "constant-time",
+    "formal-verification",
+    "verus",
+    "ci",
+    "zero-dependencies",
+    "skills"
+  ]
+}
