@@ -16,6 +16,7 @@ description: >-
 ```sh
 cargo binstall subreap   # or download a verified SHA256SUMS tarball from Releases
 cargo install subreap
+subreap demo             # self-contained orphan + port + flock demo -> leak.html
 ```
 
 ## Core Workflows
@@ -28,7 +29,7 @@ subreap --kill-orphans --timeline \
   --evidence subreap.evidence.json \
   -- cargo nextest run
 ```
-- Captures safe resource summaries by default (RSS, open FDs, listening TCP/UDP endpoints, file locks); pass `--show-resources` to include raw file/lock paths or `--no-resources` to disable resource inspection.
+- Captures safe resource summaries by default (RSS, open FDs with inherited supervisor FDs subtracted unless `--include-inherited-fds` is set, listening TCP/UDP endpoints, file locks); pass `--show-resources` to include raw file/lock paths or `--no-resources` to disable resource inspection. Pass `--exit-mode thulite` for uniform `0`/`1`/`2` exit codes.
 - Surfaces advisory `[advisory test ...]` attribution from allowlisted test-runner environment keys (`NEXTEST_TEST_NAME`, `PYTEST_CURRENT_TEST`, `GO_TEST_NAME`, `CARGO_TEST_NAME`, `JEST_CURRENT_TEST`) without exposing unrelated environment variables.
 
 ### 2. Diagnose Pipe & `wait4` Deadlocks on Timeout
@@ -37,7 +38,7 @@ subreap --pipe-delay-ms 200 --timeout-ms 5000 --kill-wait-ms 500 \
   --html deadlock.html --evidence timeout.evidence.json \
   -- ./integration-test
 ```
-- Before bounded cleanup, snapshots `/proc/<pid>/syscall`, `/proc/<pid>/wchan`, `/proc/<pid>/stat`, and pipe fds to classify `pipe_wait_cycle`, `pipe_mutual_deadlock`, `pipe_stall` (listing active leaf holders ahead of waiting shells), and `wait_stall`.
+- Before bounded cleanup, snapshots `/proc/<pid>/syscall`, `/proc/<pid>/wchan`, `/proc/<pid>/stat`, `/proc/locks`, and pipe/FIFO fds to classify `pipe_wait_cycle`, `pipe_mutual_deadlock`, `pipe_stall` (listing active leaf holders ahead of waiting shells), `lock_contention`, `fifo_open_stall`, and `wait_stall`.
 
 ### 3. Enforce Delegated cgroup v2 Containment
 ```sh

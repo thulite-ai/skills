@@ -27,11 +27,12 @@ skiptrace run --repo . --job rust-ci \
   --glob-dialect github \
   --strict --require-job rust-ci --min-paths 5 \
   --ghosts --explain --suggest \
+  --html skiptrace.html \
   --evidence skiptrace.evidence.json \
   --sarif skiptrace.sarif \
   -- cargo test --offline
 ```
-- Streams wrapped command stdout/stderr in constant memory (no unbounded buffering).
+- Suppresses noisy wrapped command stdout by default so the audit report owns the terminal (pass `--show-cmd-output` to stream it).
 - `--ghosts` records repo-internal `ENOENT` read/stat probes (e.g., `.cargo/config.toml`) where creating the file later changes the build without triggering CI; add `--fail-on-ghosts` to gate on them.
 - `--explain --suggest` prints the winning rule line and replays minimal literal inclusion patches against both observations and the full tracked manifest (`git ls-files`).
 

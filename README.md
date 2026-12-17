@@ -36,11 +36,11 @@ npx skills add thulite-ai/skills
 | Skill | Tool / Scope | What It Teaches Your Agent |
 |---|---|---|
 | [`redeye`](skills/redeye/SKILL.md) | `redeye` `v0.2.1` | Local MCP proxy, Claude Code/Codex/Cursor hooks, `xray --causal`, kit verification, BLAKE3 audit verification |
-| [`slipstone`](skills/slipstone/SKILL.md) | `slipstone` `v0.5.0` | Zero-dep Rust CUDA & Metal 4 inference (`doctor`, `repack`, `serve`, `run`, `bench`, `check`) |
-| [`scopedrift`](skills/scopedrift/SKILL.md) | `scopedrift` `v0.1.0` | MCP 2026-07-28 & A2A Agent Card diff, allow-list widening witnesses, stdio/HTTP `probe`, `check-attenuation`, `audit-fleet`, SSH lockfiles |
-| [`toolmark`](skills/toolmark/SKILL.md) | `toolmark` `v0.2.0` | Pre-LTO `asm` & post-LTO `linked` constant-time crypto audits (x86-64/AArch64/RV64), `fixed_addresses`, wipe maps |
-| [`subreap`](skills/subreap/SKILL.md) | `subreap` `v0.1.1` | Linux `PR_SET_CHILD_SUBREAPER` + delegated cgroup v2 orphan catching, resource forensics, deadlock autopsy |
-| [`skiptrace`](skills/skiptrace/SKILL.md) | `skiptrace` `v0.1.0` | Strace-backed GitHub Actions & `dorny/paths-filter` auditing, `ENOENT` ghosts, blind-spot matrices |
+| [`slipstone`](skills/slipstone/SKILL.md) | `slipstone` `v0.9.0` | Zero-dep Rust CUDA & Metal 4 inference (`doctor`, `repack`, `serve`, `run`, `bench`, `check`) |
+| [`scopedrift`](skills/scopedrift/SKILL.md) | `scopedrift` `v0.2.0` | MCP 2026-07-28 & A2A Agent Card diff, isolated widening witnesses, stdio/HTTP `probe`, `check-attenuation`, `audit-fleet`, SSH lockfiles |
+| [`toolmark`](skills/toolmark/SKILL.md) | `toolmark` `v0.3.1` | Pre-LTO `asm` & post-LTO `linked` constant-time audits (x86-64/AArch64/RV64), `fixed_addresses`, symbol & call closure, wipe maps |
+| [`subreap`](skills/subreap/SKILL.md) | `subreap` `v0.2.0` | Linux `PR_SET_CHILD_SUBREAPER` + delegated cgroup v2 orphan catching, `demo`, resource forensics, pipe/`flock`/FIFO deadlock autopsy |
+| [`skiptrace`](skills/skiptrace/SKILL.md) | `skiptrace` `v0.2.0` | Strace-backed GitHub Actions & `dorny/paths-filter` auditing, `ENOENT` ghosts, blind-spot matrices, offline HTML reports |
 
 ## Repository Layout
 

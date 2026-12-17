@@ -9,7 +9,7 @@ description: >-
 
 # toolmark — Static & Post-LTO Constant-Time Binary Verifier
 
-`toolmark` (`v0.2.0`) is a zero-dependency, `#![forbid(unsafe_code)]` Rust CLI and `cargo-toolmark` subcommand that checks named cryptographic functions in **both** compiler assembly (`asm`) and final linked artifacts (`linked`) from one `toolmark.toml` policy.
+`toolmark` (`v0.3.1`) is a zero-dependency, `#![forbid(unsafe_code)]` Rust CLI and `cargo-toolmark` subcommand that checks named cryptographic functions in **both** compiler assembly (`asm`) and final linked artifacts (`linked`) from one `toolmark.toml` policy, plus artifact-wide binary symbol closure (`--forbid-symbol` / `--require-symbol`) across ELF, Mach-O, PE, archives, and WASM.
 
 ## Install & Zero-LLVM Demo
 
@@ -34,7 +34,10 @@ require_wipe = true
 min_wipe_bytes = 32
 required_zero_ranges = ["0..32"]
 timing_profile = "arm-dit"    # or "intel-doit" or "riscv-zkt"
+follow_calls = true           # transitively audit direct callees
 ```
+
+Use `[artifact]` (`forbid_symbols = ["memcmp", "*aes*"]`, `require_symbols = [...]`) or CLI flags `--forbid-symbol` / `--require-symbol` to assert compiled binary symbol closure without needing a `[[symbol]]` table.
 
 ## Core Workflows
 
