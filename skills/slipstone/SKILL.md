@@ -2,7 +2,7 @@
 name: slipstone
 description: >-
   Use this skill when building, repacking checkpoints, serving OpenAI-style
-  local GPU endpoints, or benchmarking Slipstone (v0.5.0), Thulite's
+  local GPU endpoints, or benchmarking Slipstone (v0.8.0), Thulite's
   zero-dependency Rust inference engine for NVIDIA CUDA and Apple Metal 4.
 ---
 
