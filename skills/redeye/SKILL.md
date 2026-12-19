@@ -1,28 +1,28 @@
 ---
 name: redeye
 description: >-
-  Use this skill when setting up, operating, or auditing Redeye (v0.2.1),
+  Use this skill when setting up, operating, or auditing Redeye (v0.3.0),
   Thulite's local zero-dependency Rust firewall for MCP servers, coding-agent
   hooks (Claude Code, Codex CLI, Grok Build), and CLI pipes.
 ---
 
 # Redeye — Local Zero-Trust MCP & Agent Firewall
 
-Redeye screens untrusted content and outgoing tool calls locally before an AI coding agent acts on them, combining `DecodeV5`/`DecodeV6` de-obfuscation, OpenAPPA v2 information-flow policy, `OutboundDlpV1` egress secret blocking, a persistent agent memory-poisoning shield, Apache-2.0 Q8 prompt-injection encoders (`redeye-e-150m-0.2.1` and `redeye-e-25m-0.2.1`), and BLAKE3 hash-chained `redeye-audit-v3` logs.
+Redeye screens untrusted content and outgoing tool calls locally before an AI coding agent acts on them, combining `DecodeV5`/`DecodeV6` de-obfuscation, OpenAPPA v2 information-flow policy, `OutboundDlpV1` egress secret blocking, a persistent agent memory-poisoning shield, Apache-2.0 Q8 prompt-injection encoders (`redeye-e-150m-0.3` and `redeye-e-25m-0.3`), and BLAKE3 hash-chained `redeye-audit-v3` logs.
 
 ## Install & Verify a Model Kit
 
 ```sh
 # From source (zero external crates, offline):
-git clone https://github.com/thulite-ai/redeye && cd redeye
+git clone --branch v0.3.0 https://github.com/thulite-ai/redeye && cd redeye
 cargo install --path crates/cli --locked --offline
 
 # Print explicit hf/curl download commands (Redeye never downloads silently):
-redeye kit fetch 150m    # deep tier (~222 MiB)
-redeye kit fetch 25m     # fast cascade tier (~62 MiB)
+redeye kit fetch 150m    # deep tier (~229 MiB)
+redeye kit fetch 25m     # fast cascade tier (~63 MiB)
 
 # Verify kit SHA256SUMS offline before use:
-redeye kit verify ~/.local/share/redeye/kits/redeye-e-150m-0.2.1
+redeye kit verify ~/.local/share/redeye/kits/redeye-e-150m-0.3
 ```
 
 ## Core Workflows
@@ -36,7 +36,7 @@ redeye scan --no-model examples/invoice.eml
 redeye scan examples/invoice.eml --task "Summarize this invoice" \
   --fail-on-flag --receipt scan.receipt.json
 redeye receipt verify scan.receipt.json \
-  --kit ~/.local/share/redeye/kits/redeye-e-150m-0.2.1 \
+  --kit ~/.local/share/redeye/kits/redeye-e-150m-0.3 \
   --input examples/invoice.eml --task "Summarize this invoice" --json
 
 # Highlight exact raw and decoded spans (with optional counterfactual check):

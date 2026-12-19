@@ -17,6 +17,7 @@ jobs:
 
       - name: Validate multi-harness manifests and skills
         run: python3 scripts/validate.py
+      - run: python3 scripts/test_catalog.py
 
       - name: Run leak and hygiene scan
         run: sh scripts/leak-scan.sh

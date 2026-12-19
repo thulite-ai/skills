@@ -3,10 +3,13 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import pathlib
 import re
 import sys
+
+import catalog
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 EXPECTED_NAME = "thulite-skills"
@@ -100,6 +103,11 @@ def check_relative_links(md_path: pathlib.Path) -> None:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--profile", help="also check a local organization profile README")
+    parser.add_argument("--live", action="store_true", help="compare the latest public GitHub releases")
+    args = parser.parse_args()
+    catalog.validate(ROOT, load_strict_json(ROOT / "releases.json"), args.profile, args.live)
     versions: dict[str, str] = {}
     for rel in MANIFESTS:
         path = ROOT / rel

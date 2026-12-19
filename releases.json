@@ -1,0 +1,11 @@
+{
+  "versions": {
+    "slipstone": "0.11.0",
+    "redeye": "0.3.0",
+    "scopedrift": "0.2.0",
+    "toolmark": "0.3.1",
+    "subreap": "0.2.0",
+    "skiptrace": "0.2.0"
+  },
+  "redeye_kits": {"150m": "0.3", "25m": "0.3"}
+}
